@@ -33,3 +33,22 @@ void PokemonCard::takeDamage(int damage) {
 void PokemonCard::heal() {
     hp = maxHP;
 }
+
+std::string PokemonCard::getPokemonType() const {
+    return pokemonType;
+}
+
+void PokemonCard::addEnergy() {
+    for (auto& attack : attacks) {
+        if (std::get<1>(attack) < std::get<0>(attack)) {
+            ++std::get<1>(attack);
+        }
+    }
+}
+
+int PokemonCard::getAttackDamage(std::size_t attackIndex) const {
+    if (attackIndex >= attacks.size()) return -1;
+    const auto& attack = attacks[attackIndex];
+    if (std::get<1>(attack) < std::get<0>(attack)) return -1;
+    return std::get<3>(attack);
+}

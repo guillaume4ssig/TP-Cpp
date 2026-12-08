@@ -46,6 +46,8 @@ int main()
     player2.useTrainer(0);
     cout << endl;
     player2.displayAction();
+    cout << endl;
+    player2.displayBench();
 
     return 0;
 }

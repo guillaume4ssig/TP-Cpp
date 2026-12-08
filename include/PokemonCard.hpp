@@ -1,6 +1,7 @@
 #ifndef TP_CPP_POKEMONCARD_HPP
 #define TP_CPP_POKEMONCARD_HPP
 #include "Card.hpp"
+#include <cstddef>
 #include <string>
 #include <tuple>
 #include <vector>
@@ -23,6 +24,9 @@ public:
     void displayInfo() override;
     void takeDamage(int damage);
     void heal();
+    std::string getPokemonType() const;
+    void addEnergy();
+    int getAttackDamage(std::size_t attackIndex) const;
 
 
 };

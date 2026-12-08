@@ -9,6 +9,7 @@ private:
 public:
     explicit EnergyCard(const std::string& energyType);
     void displayInfo() override;
+    std::string getEnergyType() const;
 };
 
 
