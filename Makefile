@@ -1,38 +1,32 @@
-CXX := clang++
-CXXFLAGS := -std=c++11 -Wall -Wextra
-CPPFLAGS := -Iinclude -MMD -MP
-LDFLAGS :=
+TP1_DIR := TP1 - Pokemon Trading Card Game
+TP2_DIR := TP2 - Les séries temporelles
 
-NAME := pokemon
-BUILD_DIR := build
-SRC_DIR := src
+.PHONY: all run clean fclean re tp1 tp2 run-tp1 run-tp2
 
-SOURCES := $(wildcard $(SRC_DIR)/*.cpp)
-OBJECTS := $(patsubst $(SRC_DIR)/%.cpp,$(BUILD_DIR)/%.o,$(SOURCES))
-DEPS := $(OBJECTS:.o=.d)
+all: tp1
+# all: tp1 tp2
 
-.PHONY: all run clean fclean re
+tp1:
+	$(MAKE) -C "$(TP1_DIR)"
 
-all: $(NAME)
+tp2:
+	$(MAKE) -C "$(TP2_DIR)"
 
-$(NAME): $(OBJECTS)
-	$(CXX) $(CXXFLAGS) $(OBJECTS) $(LDFLAGS) -o $@
+run: run-tp1
+# run: run-tp1 run-tp2
 
-$(BUILD_DIR)/%.o: $(SRC_DIR)/%.cpp | $(BUILD_DIR)
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+run-tp1:
+	$(MAKE) -C "$(TP1_DIR)" run
 
-$(BUILD_DIR):
-	mkdir -p $@
-
-run: all
-	./$(NAME)
+run-tp2:
+	$(MAKE) -C "$(TP2_DIR)" run
 
 clean:
-	rm -rf $(BUILD_DIR)
+	@$(MAKE) -C "$(TP1_DIR)" clean
+#	$(MAKE) -C "$(TP2_DIR)" clean
 
-fclean: clean
-	rm -f $(NAME)
+fclean:
+	@$(MAKE) -C "$(TP1_DIR)" fclean
+#	$(MAKE) -C "$(TP2_DIR)" fclean
 
 re: fclean all
-
--include $(DEPS)
