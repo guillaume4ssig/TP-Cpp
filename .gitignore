@@ -1,10 +1,12 @@
 # Build directory
 TP1 - Pokemon Trading Card Game/build/
 TP2 - Les séries temporelles/build/
+TP Test/build/
 
 # Executable
 TP1 - Pokemon Trading Card Game/pokemon
 TP2 - Les séries temporelles/timeSeries
+TP Test/tptest
 
 # CLion
 .idea/

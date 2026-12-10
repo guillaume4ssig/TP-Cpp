@@ -12,6 +12,9 @@ tp1:
 tp2:
 	$(MAKE) -C "$(TP2_DIR)"
 
+tp3:
+	$(MAKE) -C "$(TP3_DIR)"
+
 run: run-tp1 run-tp2 run-tp3
 
 run-tp1:
